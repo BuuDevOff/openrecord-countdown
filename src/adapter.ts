@@ -38,8 +38,15 @@ export const text = (key: string, label: Label, first: string, maxChars: number,
   ...rule(when),
 });
 
-/** The part of a plugin that offers `actions` and does the one asked for. */
-export const withActions = (actions: OfferedAction[], run: (host: Host, id: string) => void): Plugin => ({
-  start: (host) => void host.offerActions(actions),
+/**
+ * The part of a plugin that offers `actions` and does the one asked for. Two
+ * forms of the offer were drawn up for host API 0.1.4, a list of the plugin and
+ * a call: both are given until one is released. The same offer twice is one.
+ */
+export const withActions = (actions: OfferedAction[], run: (host: Host, id: string) => void): Plugin & { actions: OfferedAction[] } => ({
+  actions,
+  start(host) {
+    if (typeof host.offerActions === "function") host.offerActions(actions);
+  },
   action: (host, id) => run(host, id),
 });
