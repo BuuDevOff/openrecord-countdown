@@ -59,6 +59,12 @@ test("a timer that runs goes on over a restart, and starts again once it was ove
   assert.ok(shows(new Timers(disk), 48 * 60 * MINUTE, "once") > 5 * MINUTE);
 });
 
+test("a stopwatch that runs goes on over a restart", () => {
+  const disk = new Disk();
+  watch(new Timers(disk), 0, 10 * SECOND, "shown", 0);
+  assert.equal(shows(new Timers(disk), 24 * 60 * MINUTE, "shown", 0), 24 * 60 * MINUTE);
+});
+
 test("each way to start", () => {
   const shown = new Timers(new Disk());
   watch(shown, 0, 20 * SECOND);

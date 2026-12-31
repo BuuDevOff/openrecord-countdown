@@ -91,6 +91,21 @@ test("the message comes at the end, and a reset goes back", async () => {
   await run.stop();
 });
 
+test("settings that change on a source are drawn at once, and its time goes on", async () => {
+  const run = await start();
+  run.set(1, { start: "manual" });
+  const before = await run.draw(1);
+  assert.equal((await run.draw(1)).type, "no-frame");
+  run.set(1, { start: "manual", size: "small", color: "#ff0000" });
+  const after = await run.draw(1);
+  assert.equal(after.type, "video-frame");
+  assert.ok(after.width < before.width);
+  const red = after.rgba.filter((_, at) => at % 4 === 0 && after.rgba[at] === 255 && after.rgba[at + 1] === 0).length;
+  assert.ok(red > 500, `${red} red pixels`);
+  assert.equal((await run.draw(1)).type, "no-frame");
+  await run.stop();
+});
+
 test("every look can be drawn, whatever the texts are", async () => {
   const run = await start();
   const values = (key) => run.settings.find((one) => one.key === key).options.map(({ value }) => value);
