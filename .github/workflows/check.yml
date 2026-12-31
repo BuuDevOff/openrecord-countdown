@@ -1,0 +1,27 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  # The version of OpenRecord whose `or` program runs the plugin: the first one
+  # with host API 0.1.4. Give its commit here once it is on `main`.
+  OPENRECORD: main
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --version
+      - run: npm test
+      - run: cargo install --locked --git https://github.com/BuuDevOff/OpenRecord --branch "$OPENRECORD" openrecord-cli --bin or
+        shell: bash
+      - run: or plugin check .
+      - run: OR=or npm run test:engine
+        shell: bash
