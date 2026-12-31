@@ -17,7 +17,7 @@ User guide: [English](docs/guide.md), [français](docs/guide.fr.md).
 
 ## Install
 
-You need a version of OpenRecord with host API 0.1.4.
+You need a version of OpenRecord with host API 0.1.4. Once the plugin is published:
 
 ```sh
 or plugin add https://github.com/BuuDevOff/openrecord-countdown
@@ -36,11 +36,16 @@ timers (64 KiB at most). It runs in a sandbox: no network, no file of yours.
 - **Daylight saving on Windows**: the script engine knows the offset of today and not
   that of another date. A countdown to a date after the clocks change is one hour off
   until they do, then right. On Linux and macOS it is right from the start.
+- **A stopwatch has no end**: one that runs as OpenRecord closes goes on, and shows a
+  day the next day. Reset it with its shortcut.
 - **A picture a second**: the bar and the ring move with the figures.
 - Three timers and 16 settings. The time zone is that of the computer.
 - The message has letters of 90 pixels at most, smaller ones when it is long. A title
   or a message that is still too wide ends with "…".
 - No sound at the end.
+- **Not tried yet**: Linux and macOS, the workflows of this repository, and a shortcut
+  pressed in OpenRecord itself. The tests run the plugin in OpenRecord's script engine
+  with a stand-in for the rest.
 - The package is 18 MB: the letters in each font, style and size.
 
 ## How it is made
@@ -66,16 +71,19 @@ Time of the plugin's own work in OpenRecord's script engine, on a Ryzen 7 7800X3
 that was also compiling, without the way of the picture to OpenRecord. Each number is
 one run of `tools/bench.mjs`; "a second" is the average of 600 seconds.
 
-| Look | Picture | The first picture | The other figures, once | A new second | Nothing new |
-|---|---|---|---|---|---|
-| Medium, bar | 730 x 373 | 64 ms | 15 ms | 0.23 ms | 0.021 ms |
-| Large, bar, glow | 1177 x 588 | 88 ms | 78 ms | 0.44 ms | 0.018 ms |
-| Small, ring | 404 x 404 | 49 ms | 4 ms | 0.16 ms | 0.017 ms |
-| Medium, ring | 800 x 800 | 54 ms | 11 ms | 0.19 ms | 0.022 ms |
-| Large, ring, glow | 1288 x 1288 | 143 ms | 76 ms | 0.35 ms | 0.016 ms |
+| Look | Picture | The first picture | The other figures, once | A new second | Nothing new | The message, once |
+|---|---|---|---|---|---|---|
+| Medium, bar | 730 x 373 | 58 ms | 13 ms | 0.21 ms | 0.021 ms | 28 ms |
+| Large, bar, glow | 1177 x 588 | 87 ms | 80 ms | 0.37 ms | 0.026 ms | 37 ms |
+| Small, ring | 404 x 404 | 39 ms | 5 ms | 0.10 ms | 0.026 ms | 4 ms |
+| Medium, ring | 800 x 800 | 56 ms | 18 ms | 0.23 ms | 0.022 ms | 23 ms |
+| Large, ring, glow | 1288 x 1288 | 150 ms | 73 ms | 0.42 ms | 0.029 ms | 35 ms |
+| Large, bar, glow, 60 letters in the title and the message | 1764 x 513 | 110 ms | 96 ms | 0.49 ms | 0.019 ms | 50 ms |
+| Large, ring, glow, 60 letters in both | 1264 x 1264 | 173 ms | 89 ms | 0.39 ms | 0.016 ms | 21 ms |
 
 The other figures are made ready one at a time, while nothing changes. A new second
-sends the whole picture to OpenRecord: 6.6 MB for the last look.
+sends the whole picture to OpenRecord: 6.6 MB for the
+largest look here. A source keeps 1 to 10 MB, and the plugin may have 256 MB.
 
 To work on it you need [Node](https://nodejs.org) 22.18 or later and the `or` program
 of OpenRecord. Nothing is installed from npm, and neither is needed to use the plugin.
@@ -99,3 +107,6 @@ the SIL Open Font License 1.1, whose texts are in the package too:
 | [Inter](https://github.com/rsms/inter) | bold, light | [Inter-OFL.txt](assets/licenses/Inter-OFL.txt) |
 | [Saira Condensed](https://github.com/Omnibus-Type/Saira) | condensed | [SairaCondensed-OFL.txt](assets/licenses/SairaCondensed-OFL.txt) |
 | [Recursive](https://github.com/arrowtype/recursive) | casual | [Recursive-OFL.txt](assets/licenses/Recursive-OFL.txt) |
+
+The font file of Recursive came without its licence: the text is that of the OFL 1.1,
+with the copyright line the font names.

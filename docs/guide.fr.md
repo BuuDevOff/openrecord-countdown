@@ -60,7 +60,8 @@ Elles ne changent rien à une horloge ni à un compte jusqu'à une heure.
 
 Un minuteur est gardé quand OpenRecord se ferme. En pause, il l'est encore. S'il
 tournait, il a continué entre-temps ; s'il est terminé, il repart à la prochaine
-apparition, sauf s'il démarre avec un raccourci ou une seule fois.
+apparition, sauf s'il démarre avec un raccourci ou une seule fois. Un chronomètre
+n'est jamais terminé : mettez-le en pause ou remettez-le au début.
 
 ## Aspect
 

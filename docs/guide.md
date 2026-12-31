@@ -58,7 +58,8 @@ They do nothing to a clock or to a countdown to a time.
 
 A timer is kept when OpenRecord closes. One that was paused is still paused. One
 that ran has gone on meanwhile; if it is over, it starts again the next time it is
-shown, unless it starts with a shortcut or only once.
+shown, unless it starts with a shortcut or only once. A stopwatch is never over:
+pause it or reset it.
 
 ## Look
 
