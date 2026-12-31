@@ -28,7 +28,7 @@
   "contact": "contact@openrecord.studio",
   "file": "countdown.orplugin",
   "category": "widget",
-  "tags": ["countdown", "timer", "stopwatch", "clock", "starting soon"],
+  "tags": ["countdown", "timer", "stopwatch", "clock", "starting-soon"],
   "details": "Add the source to a scene and choose what it shows.\n\n- A countdown of a duration, to a time of day or to a date\n- A stopwatch, or the local time\n- Ready words in English and French: starting soon, be right back, ending; or yours\n- A message at the end\n- A bar or a ring for the time left\n- Four fonts, four styles, three sizes, your colors\n- Three timers, each with shortcuts to start, pause, reset and add a minute\n\nA timer goes on where it was when OpenRecord starts again. The plugin runs in a sandbox and asks for no network, file or account.",
   "local_details": {
     "fr-FR": "Ajoutez la source à une scène et choisissez ce qu'elle affiche.\n\n- Un compte à rebours d'une durée, jusqu'à une heure ou jusqu'à une date\n- Un chronomètre, ou l'heure locale\n- Des textes prêts en français et en anglais : ça commence bientôt, de retour bientôt, la fin ; ou les vôtres\n- Un message à la fin\n- Une barre ou un anneau pour le temps qui reste\n- Quatre polices, quatre styles, trois tailles, vos couleurs\n- Trois minuteurs, chacun avec des raccourcis pour démarrer, mettre en pause, remettre au début et ajouter une minute\n\nUn minuteur reprend où il en était quand OpenRecord redémarre. Le plugin tourne dans un bac à sable et ne demande ni réseau, ni fichier, ni compte."
